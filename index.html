@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дизайн ачивок</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .achievement-card {
+            background: linear-gradient(145deg, #1e1e30, #252538);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 18px;
+            padding: 2px;
+            background: linear-gradient(45deg, #ff006e, #3a86ff, #06ffa5, #ffbe0b);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .achievement-card:hover::before {
+            opacity: 1;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+        }
+        
+        .achievement-badge {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            animation: rotate 4s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .achievement-badge::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        /* Огненная команда - Apex */
+        .apex-badge::before {
+            background: conic-gradient(from 0deg, #ff4757, #ff6348, #ffa502, #ff4757);
+        }
+        .apex-badge::after {
+            background: radial-gradient(circle, #2c2c54, #1a1a2e);
+        }
+        .apex-badge .icon {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(45deg, #ff6348, #ffa502);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Молниеносный сбор - Velocity */
+        .velocity-badge::before {
+            background: conic-gradient(from 0deg, #00d2ff, #3a7bd5, #00d2ff, #3a7bd5);
+        }
+        .velocity-badge::after {
+            background: radial-gradient(circle, #2c2c54, #1a1a2e);
+        }
+        .velocity-badge .icon {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Снайперы - Precision */
+        .precision-badge::before {
+            background: conic-gradient(from 0deg, #667eea, #764ba2, #f093fb, #667eea);
+        }
+        .precision-badge::after {
+            background: radial-gradient(circle, #2c2c54, #1a1a2e);
+        }
+        .precision-badge .icon {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(45deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Драгоценная команда - Quantum */
+        .quantum-badge::before {
+            background: conic-gradient(from 0deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+        }
+        .quantum-badge::after {
+            background: radial-gradient(circle, #2c2c54, #1a1a2e);
+        }
+        .quantum-badge .icon {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(45deg, #4facfe, #43e97b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Ракетный старт - Genesis */
+        .genesis-badge::before {
+            background: conic-gradient(from 0deg, #fa709a, #fee140, #fa709a, #fee140);
+        }
+        .genesis-badge::after {
+            background: radial-gradient(circle, #2c2c54, #1a1a2e);
+        }
+        .genesis-badge .icon {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(45deg, #fa709a, #fee140);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Цирк приехал - Chaos */
+        .chaos-badge::before {
+            background: conic-gradient(from 0deg, #ff006e, #fb5607, #ffbe0b, #8338ec, #3a86ff);
+            animation: rotate 2s linear infinite;
+        }
+        .chaos-badge::after {
+            background: radial-gradient(circle, #2c2c54, #1a1a2e);
+        }
+        .chaos-badge .icon {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #ffbe0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        .achievement-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #e0e6ed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .achievement-condition {
+            color: #a8b2d1;
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 0.5s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 1s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 1.5s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 2s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 2.5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 0.3s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 0.8s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1.3s; }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(100px) scale(0); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 1; 
+                transform: translateY(90px) scale(1); 
+            }
+            90% { 
+                opacity: 1; 
+                transform: translateY(-90px) scale(1); 
+            }
+            100% { 
+                transform: translateY(-100px) scale(0); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 СИСТЕМА АЧИВОК</h1>
+        
+        <div class="achievements-grid">
+            <!-- Apex - Огненная команда -->
+            <div class="achievement-card">
+                <div class="particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+                <div class="achievement-badge apex-badge">
+                    <div class="icon">▲</div>
+                </div>
+                <h3 class="achievement-title">APEX</h3>
+                <p class="achievement-condition">Команда месяца<br>(больше всех баллов)</p>
+            </div>
+            
+            <!-- Velocity - Молниеносный сбор -->
+            <div class="achievement-card">
+                <div class="particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+                <div class="achievement-badge velocity-badge">
+                    <div class="icon">V</div>
+                </div>
+                <h3 class="achievement-title">VELOCITY</h3>
+                <p class="achievement-condition">Собрали план<br>за первые 2 недели</p>
+            </div>
+            
+            <!-- Precision - Снайперы -->
+            <div class="achievement-card">
+                <div class="particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+                <div class="achievement-badge precision-badge">
+                    <div class="icon">◎</div>
+                </div>
+                <h3 class="achievement-title">PRECISION</h3>
+                <p class="achievement-condition">100% точность сбора<br>(все платежи собраны)</p>
+            </div>
+            
+            <!-- Quantum - Драгоценная команда -->
+            <div class="achievement-card">
+                <div class="particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+                <div class="achievement-badge quantum-badge">
+                    <div class="icon">◈</div>
+                </div>
+                <h3 class="achievement-title">QUANTUM</h3>
+                <p class="achievement-condition">Превысили план<br>на 150%+</p>
+            </div>
+            
+            <!-- Genesis - Ракетный старт -->
+            <div class="achievement-card">
+                <div class="particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+                <div class="achievement-badge genesis-badge">
+                    <div class="icon">∞</div>
+                </div>
+                <h3 class="achievement-title">GENESIS</h3>
+                <p class="achievement-condition">Первый собранный<br>платеж месяца</p>
+            </div>
+            
+            <!-- Chaos - Цирк приехал -->
+            <div class="achievement-card">
+                <div class="particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+                <div class="achievement-badge chaos-badge">
+                    <div class="icon">⚡</div>
+                </div>
+                <h3 class="achievement-title">CHAOS</h3>
+                <p class="achievement-condition">Собрали самый сложный платеж<br>(5 баллов сложности)</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
